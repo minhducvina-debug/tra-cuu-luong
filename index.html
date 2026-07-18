@@ -191,8 +191,8 @@
 <script src="data.js"></script>
 <script>
 const D = window.PAYSLIP_DATA;
-document.getElementById('tenCongTy').textContent = D.congTy;
-document.getElementById('thangLuong').textContent = 'Bảng kê tiền lương tháng ' + D.thang;
+document.getElementById('thangLuong').textContent =
+  'Nhập số CCCD và họ tên để xem phiếu lương của bạn';
 
 function chuanHoa(s) {
   return String(s)
@@ -246,9 +246,9 @@ function renderPhieu(nv) {
   const thucLinh = nv.thucLinh ?? (tongLuong + tongPhuCap - tongKhauTru);
 
   document.getElementById('phieuNoiDung').innerHTML = `
-    <div class="ph-donvi">Đơn vị: ${D.congTy}</div>
-    <div class="ph-diachi">Đ/C: ${D.diaChi || ''}</div>
-    <div class="ph-title">Bảng kê tiền lương tháng ${D.thang}</div>
+    <div class="ph-donvi">Đơn vị: ${nv.congTy || ''}</div>
+    <div class="ph-diachi">Đ/C: ${nv.diaChi || ''}</div>
+    <div class="ph-title">Bảng kê tiền lương tháng ${nv.thang || ''}</div>
     <div class="ph-ten">Họ và tên : &nbsp;<b>${nv.ten}</b></div>
     <div class="ph-dvt">Thời gian: ĐVT - Giờ</div>
     <table class="bang">
@@ -266,10 +266,10 @@ function renderPhieu(nv) {
         <td class="tien">${tienCell(thucLinh)} đ</td><td class="tien">${tienCell(thucLinh)}</td></tr>
     </table>
     <div class="ph-chanky">
-      <div class="cot"><span class="ngay">${nv.diaDanh || ''}, Ngày … Tháng … năm ${D.thang.split('/')[1] || ''}</span><br><b>Ký nhận</b></div>
+      <div class="cot"><span class="ngay">${nv.diaDanh || ''}, Ngày … Tháng … năm ${(nv.thang || '').split('/')[1] || ''}</span><br><b>Ký nhận</b></div>
       <div class="cot"><br><b>KẾ TOÁN</b></div>
     </div>
-    ${D.ghiChuCuoi ? `<div class="ph-luuy">${D.ghiChuCuoi}</div>` : ''}
+    ${nv.ghiChuCuoi ? `<div class="ph-luuy">${nv.ghiChuCuoi}</div>` : ''}
   `;
   document.getElementById('formCard').style.display = 'none';
   document.getElementById('phieu').style.display = 'block';
