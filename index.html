@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tra cứu phiếu lương</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef1f5;
+    color: #1a202c;
+    min-height: 100vh;
+    padding: 16px 12px 48px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+
+  /* ---- form tra cứu ---- */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    padding: 24px 20px;
+  }
+  .card h1 {
+    font-size: 1.15rem;
+    text-align: center;
+    color: #b91c1c;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card .sub {
+    text-align: center;
+    font-size: .9rem;
+    color: #4a5568;
+    margin-bottom: 20px;
+  }
+  label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1.5px solid #cbd5e0;
+    border-radius: 8px;
+    outline: none;
+  }
+  input:focus { border-color: #2b6cb0; }
+  button.tra {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    background: #b91c1c;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button.tra:active { background: #991b1b; }
+  .err {
+    display: none;
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+    color: #c53030;
+    font-size: .9rem;
+  }
+  .baomat {
+    margin-top: 16px;
+    font-size: .78rem;
+    color: #718096;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ---- phiếu lương ---- */
+  #phieu { display: none; margin-top: 20px; }
+  .phieu-box {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    padding: 18px 14px;
+    overflow-x: auto;
+  }
+  .ph-donvi { font-weight: 700; font-size: .85rem; }
+  .ph-diachi { font-size: .8rem; color: #4a5568; margin-bottom: 10px; }
+  .ph-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 8px 0 6px;
+    text-transform: uppercase;
+  }
+  .ph-ten { font-size: .95rem; margin-bottom: 2px; }
+  .ph-ten b { color: #b91c1c; text-transform: uppercase; }
+  .ph-dvt { text-align: right; font-style: italic; font-weight: 600; font-size: .8rem; margin-bottom: 6px; }
+  table.bang {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+    min-width: 460px;
+  }
+  .bang th, .bang td {
+    border: 1px solid #2d3748;
+    padding: 5px 6px;
+  }
+  .bang th { background: #f7fafc; text-align: center; }
+  .bang td.stt { text-align: center; width: 34px; }
+  .bang td.so { text-align: right; white-space: nowrap; width: 72px; }
+  .bang td.tien { text-align: right; white-space: nowrap; width: 96px; }
+  .bang td.ghichu { width: 80px; }
+  .bang tr.muc td { background: #e6efe6; font-weight: 700; }
+  .bang td.do { color: #c53030; }
+  .bang tr.tong td {
+    background: #ffff00;
+    font-weight: 700;
+  }
+  .ph-chanky {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: .85rem;
+  }
+  .ph-chanky .ngay { font-style: italic; }
+  .ph-chanky .cot { text-align: center; }
+  .ph-chanky .cot b { display: block; margin-bottom: 40px; }
+  .ph-luuy {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px dashed #a0aec0;
+    font-size: .74rem;
+    color: #4a5568;
+    line-height: 1.5;
+  }
+  .hanhdong { display: flex; gap: 10px; margin-top: 14px; }
+  .hanhdong button {
+    flex: 1;
+    padding: 11px;
+    font-size: .95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1.5px solid #2b6cb0;
+    background: #fff;
+    color: #2b6cb0;
+  }
+  .hanhdong button.chinh { background: #2b6cb0; color: #fff; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card, .hanhdong { display: none !important; }
+    #phieu { display: block !important; margin: 0; }
+    .phieu-box { box-shadow: none; border-radius: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="formCard">
+    <h1 id="tenCongTy">Tra cứu phiếu lương</h1>
+    <div class="sub" id="thangLuong"></div>
+
+    <label for="cccd">Số CCCD / CMND</label>
+    <input id="cccd" inputmode="numeric" autocomplete="off" placeholder="Nhập số căn cước công dân">
+
+    <label for="hoten">Họ và tên</label>
+    <input id="hoten" autocomplete="off" placeholder="Nhập họ tên đầy đủ (không cần gõ dấu)">
+
+    <button class="tra" id="btnTra">Xem phiếu lương</button>
+    <div class="err" id="err"></div>
+
+    <div class="baomat">🔒 Dữ liệu lương được mã hoá. Chỉ khi nhập đúng cả số CCCD
+    và họ tên, phiếu lương của bạn mới hiển thị. Không ai xem được phiếu của người khác.</div>
+  </div>
+
+  <div id="phieu">
+    <div class="phieu-box" id="phieuNoiDung"></div>
+    <div class="hanhdong">
+      <button class="chinh" onclick="window.print()">🖨️ In / Lưu PDF</button>
+      <button onclick="dongPhieu()">Tra cứu lại</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.PAYSLIP_DATA;
+document.getElementById('tenCongTy').textContent = D.congTy;
+document.getElementById('thangLuong').textContent = 'Bảng kê tiền lương tháng ' + D.thang;
+
+function chuanHoa(s) {
+  return String(s)
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function giaiMa(rec, keyMaterial) {
+  const base = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(keyMaterial), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: b64d(rec.s), iterations: D.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(rec.i) }, key, b64d(rec.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+const fmt = n => (n == null || n === 0 && false) ? '-' : Number(n).toLocaleString('vi-VN');
+const tienCell = v => v == null ? '-' : Number(v).toLocaleString('vi-VN');
+
+function tongNhom(rows) {
+  return rows.reduce((s, r) => s + (Number(r.tien) || 0), 0);
+}
+
+function renderNhom(rows, sttOffset) {
+  return rows.map((r, i) => `
+    <tr>
+      <td class="stt">${i + 1}</td>
+      <td>${r.ten}</td>
+      <td class="so do">${r.gio != null ? fmt(r.gio) : '-'}</td>
+      <td class="tien do">${r.tien != null ? tienCell(r.tien) : '-'}</td>
+      <td class="ghichu">${r.ghiChu ?? ''}</td>
+    </tr>`).join('');
+}
+
+function renderPhieu(nv) {
+  const tongLuong = nv.tongLuong ?? tongNhom(nv.luong);
+  const tongPhuCap = nv.tongPhuCap ?? tongNhom(nv.phuCap);
+  const tongKhauTru = nv.tongKhauTru ?? tongNhom(nv.khauTru);
+  const thucLinh = nv.thucLinh ?? (tongLuong + tongPhuCap - tongKhauTru);
+
+  document.getElementById('phieuNoiDung').innerHTML = `
+    <div class="ph-donvi">Đơn vị: ${D.congTy}</div>
+    <div class="ph-diachi">Đ/C: ${D.diaChi || ''}</div>
+    <div class="ph-title">Bảng kê tiền lương tháng ${D.thang}</div>
+    <div class="ph-ten">Họ và tên : &nbsp;<b>${nv.ten}</b></div>
+    <div class="ph-dvt">Thời gian: ĐVT - Giờ</div>
+    <table class="bang">
+      <tr><th>STT</th><th>CƠ CẤU LƯƠNG</th><th>SỐ GIỜ</th><th>SỐ TIỀN</th><th>GHI CHÚ</th></tr>
+      <tr class="muc"><td class="stt">I</td><td>Lương</td><td></td>
+        <td class="tien">${tienCell(tongLuong)}</td><td></td></tr>
+      ${renderNhom(nv.luong)}
+      <tr class="muc"><td class="stt">II</td><td>Các khoản phụ cấp</td><td></td>
+        <td class="tien">${tienCell(tongPhuCap)} đ</td><td></td></tr>
+      ${renderNhom(nv.phuCap)}
+      <tr class="muc"><td class="stt">III</td><td>Các khoản khấu trừ</td><td></td>
+        <td class="tien">${tienCell(tongKhauTru)} đ</td><td></td></tr>
+      ${renderNhom(nv.khauTru)}
+      <tr class="tong"><td class="stt">IV</td><td style="text-align:center">Thực Lĩnh IV = (I+II-III)</td><td></td>
+        <td class="tien">${tienCell(thucLinh)} đ</td><td class="tien">${tienCell(thucLinh)}</td></tr>
+    </table>
+    <div class="ph-chanky">
+      <div class="cot"><span class="ngay">${nv.diaDanh || ''}, Ngày … Tháng … năm ${D.thang.split('/')[1] || ''}</span><br><b>Ký nhận</b></div>
+      <div class="cot"><br><b>KẾ TOÁN</b></div>
+    </div>
+    ${D.ghiChuCuoi ? `<div class="ph-luuy">${D.ghiChuCuoi}</div>` : ''}
+  `;
+  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('phieu').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function dongPhieu() {
+  document.getElementById('phieu').style.display = 'none';
+  document.getElementById('formCard').style.display = 'block';
+  document.getElementById('cccd').value = '';
+  document.getElementById('hoten').value = '';
+}
+
+async function traCuu() {
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  const cccd = chuanHoa(document.getElementById('cccd').value);
+  const ten = chuanHoa(document.getElementById('hoten').value);
+  if (!cccd || !ten) {
+    err.textContent = 'Vui lòng nhập đầy đủ số CCCD và họ tên.';
+    err.style.display = 'block';
+    return;
+  }
+  const btn = document.getElementById('btnTra');
+  btn.disabled = true; btn.textContent = 'Đang tra cứu…';
+  try {
+    const keyMaterial = cccd + '|' + ten;
+    const id = await sha256Hex('phieu-luong-v1|' + keyMaterial);
+    const rec = D.records[id];
+    if (!rec) throw new Error('khong-tim-thay');
+    const nv = await giaiMa(rec, keyMaterial);
+    renderPhieu(nv);
+  } catch (e) {
+    err.textContent = 'Không tìm thấy phiếu lương. Vui lòng kiểm tra lại số CCCD và họ tên (họ tên phải gõ đầy đủ, ví dụ: Nguyễn Thị Khánh Linh).';
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Xem phiếu lương';
+  }
+}
+
+document.getElementById('btnTra').addEventListener('click', traCuu);
+document.getElementById('hoten').addEventListener('keydown', e => { if (e.key === 'Enter') traCuu(); });
+document.getElementById('cccd').addEventListener('keydown', e => { if (e.key === 'Enter') traCuu(); });
+</script>
+</body>
+</html>
